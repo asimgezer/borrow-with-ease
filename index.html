@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f6f1e7">
     <title>Borrow With Ease | Game night lending list</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="style.css?v=2">
+    <script src="script-v2.js" defer></script>
 </head>
 <body>
     <header class="topbar">
@@ -23,8 +23,12 @@
             <p>Keep track of your stuff, who's got it, and what's back.</p>
         </section>
 
-        <div class="desk">
-            <section class="loan-card" aria-label="Inventory and loans">
+        <nav class="mobile-tabs" aria-label="Inventory views">
+            <button type="button" class="mobile-tab active" data-view="lend" aria-controls="loan-panel" aria-pressed="true">Lend items</button>
+            <button type="button" class="mobile-tab" data-view="items" aria-controls="items-panel" aria-pressed="false">My items</button>
+        </nav>
+        <div class="desk" id="desk" data-mobile-view="lend">
+            <section class="loan-card" id="loan-panel" aria-label="Inventory and loans">
                 <div class="card-tab"><span aria-hidden="true">+</span> NEW ENTRY</div>
                 <section class="loan-card-content inventory-entry" aria-labelledby="inventory-title">
                     <h2 id="inventory-title">Add an item</h2>
@@ -64,7 +68,7 @@
                 <div class="card-foot"><span aria-hidden="true">↳</span> Cross it off when they give it back.</div>
             </section>
 
-            <section class="ledger" aria-labelledby="ledger-title">
+            <section class="ledger" id="items-panel" aria-labelledby="ledger-title">
                 <div class="ledger-holes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
                 <div class="ledger-content">
                     <header class="ledger-header">
@@ -96,7 +100,6 @@
                         <h3 id="empty-title">Nothing on the list yet</h3>
                         <p id="empty-text">Add an available item to start your inventory.</p>
                     </div>
-                    <p id="list-message" class="screen-reader" role="status" aria-live="polite"></p>
                     <p id="reset-message" class="reset-message" role="status"></p>
                 </div>
                 <footer class="ledger-footer">
@@ -116,6 +119,20 @@
             <button id="cancel-reset" class="item-action" type="button" autofocus>Cancel</button>
             <button id="confirm-reset" class="primary-button" type="button">Yes, reset available items</button>
         </div>
+    </dialog>
+    <dialog id="rename-dialog" class="reset-dialog rename-dialog" aria-labelledby="rename-title">
+        <h2 id="rename-title">Rename item</h2>
+        <form id="rename-form" novalidate>
+            <div class="field">
+                <label for="rename-item">New item name</label>
+                <input id="rename-item" name="rename-item" required maxlength="100" autocomplete="off" aria-describedby="rename-item-error" autofocus>
+                <p id="rename-item-error" class="field-error" hidden></p>
+            </div>
+            <div class="reset-dialog-actions">
+                <button id="cancel-rename" class="item-action" type="button">Cancel</button>
+                <button class="primary-button inventory-button" type="submit">Save name</button>
+            </div>
+        </form>
     </dialog>
 </body>
 </html>
