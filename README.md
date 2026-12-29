@@ -6,7 +6,7 @@ https://asimgezer.github.io/Borrow-with-ease/
 
 ## How to use it
 
-1. Visit the [live site](https://asimgezer.github.io/Borrow-with-ease/) or download the project and open `index.html` in your browser. No installation or server is required.
+1. Visit the live site above or download the project and open `index.html` in your browser. No installation or server is required.
 2. Enter an item name and click **Add available item** to add it to your inventory. Multiple items can have the same name, and individual copies are tracked separately.
 3. Enter the borrower's name, choose an available item and click **Register loan**. The item will show **Not available** and the borrower's name.
 4. Click **Mark returned** when the borrower gives the item back. It becomes **Available** again.

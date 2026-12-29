@@ -111,7 +111,15 @@ function itemName(record) {
 // Older pages select records by their original name field. Keep that field
 // unique so cached pages can still lend and return individual copies.
 function legacyName(name, excludedId = null) {
-    const used = new Set(state.items.filter((record) => record.id !== excludedId).map((record) => itemKey(record.name)));
+    const used = new Set();
+    for (const record of state.items) {
+        if (record.id !== excludedId) {
+            used.add(itemKey(record.name));
+            for (const formerName of record.legacyAliases || []) {
+                used.add(itemKey(formerName));
+            }
+        }
+    }
     let alias = name;
     let number = 2;
     while (used.has(itemKey(alias))) {
@@ -469,7 +477,13 @@ renameForm.addEventListener('submit', (event) => {
     }
     const previousName = itemName(record);
     if (name !== previousName) {
-        record.name = legacyName(name, record.id);
+        const nextAlias = legacyName(name, record.id);
+        // Avoid reusing a renamed item's former alias for another physical item
+        // while an older open page might still have that alias selected.
+        if (itemKey(nextAlias) !== itemKey(record.name)) {
+            record.legacyAliases = [...new Set([...(record.legacyAliases || []), record.name])];
+        }
+        record.name = nextAlias;
         record.displayName = name;
         searchInput.value = '';
         saveState();
