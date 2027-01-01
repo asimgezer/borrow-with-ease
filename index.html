@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f6f1e7">
     <title>Borrow With Ease | Game night lending list</title>
-    <link rel="stylesheet" href="style.css?v=2">
-    <script src="script-v2.js" defer></script>
+    <link rel="stylesheet" href="style.css?v=3">
+    <script src="script-v3.js" defer></script><script src="account-config.js" defer></script><script src="account.js" defer></script>
 </head>
 <body>
     <header class="topbar">
         <div class="topbar-inner">
             <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">✓</span> Borrow With Ease</a>
-            <span class="save-status" id="save-status"><span aria-hidden="true" class="save-dot"></span> Saved on this device</span>
+            <button id="account-button" class="account-button" type="button">Sign in</button><span class="save-status" id="save-status"><span aria-hidden="true" class="save-dot"></span> Saved on this device</span>
         </div>
     </header>
 
@@ -24,10 +24,10 @@
         </section>
 
         <nav class="mobile-tabs" aria-label="Inventory views">
-            <button type="button" class="mobile-tab active" data-view="lend" aria-controls="loan-panel" aria-pressed="true">Lend items</button>
-            <button type="button" class="mobile-tab" data-view="items" aria-controls="items-panel" aria-pressed="false">My items</button>
+            <button type="button" class="mobile-tab active" data-view="available" aria-controls="desk" aria-pressed="true">Available items</button>
+            <button type="button" class="mobile-tab" data-view="borrowed" aria-controls="desk" aria-pressed="false">Loaned out</button>
         </nav>
-        <div class="desk" id="desk" data-mobile-view="lend">
+        <div class="desk" id="desk" data-mobile-view="available">
             <section class="loan-card" id="loan-panel" aria-label="Inventory and loans">
                 <div class="card-tab"><span aria-hidden="true">+</span> NEW ENTRY</div>
                 <section class="loan-card-content inventory-entry" aria-labelledby="inventory-title">
@@ -109,7 +109,7 @@
             </section>
         </div>
 
-        <footer class="page-footer">Made for sharing. <span aria-hidden="true">✳</span> Your list stays saved in this browser.</footer>
+        <footer class="page-footer">Made for sharing. <span aria-hidden="true">✳</span> <span id="footer-save">Your list stays saved in this browser.</span></footer>
     </main>
 
     <dialog id="reset-dialog" class="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
@@ -133,6 +133,23 @@
                 <button class="primary-button inventory-button" type="submit">Save name</button>
             </div>
         </form>
+    </dialog>
+    <dialog id="account-dialog" class="reset-dialog account-dialog" aria-labelledby="account-title">
+        <div class="intro-note">BORROW WITH EASE</div>
+        <h2 id="account-title">Create account.</h2>
+        <p id="account-description">Keep your lending list with you, wherever you open it.</p>
+        <div class="account-methods" role="group" aria-label="Sign-in method">
+            <button type="button" class="item-action active" data-method="email" aria-pressed="true">Email</button>
+            <button type="button" class="item-action" data-method="phone" aria-pressed="false">Phone number</button>
+        </div>
+        <form id="account-form">
+            <div class="field"><label for="account-contact" id="contact-label">Email address</label><input id="account-contact" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+            <div class="field"><label for="account-password">Password</label><input id="account-password" name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters" aria-describedby="password-hint"><p id="password-hint" class="field-hint">Choose a password with at least 8 characters.</p></div>
+            <button class="primary-button" id="account-submit" type="submit">Create account</button>
+            <p id="account-message" role="status" class="form-message"></p>
+        </form>
+        <p class="account-switch"><span id="account-switch-text">Already have an account?</span> <button id="account-mode" type="button" class="account-link">Log in</button></p>
+        <button id="account-guest" class="item-action guest-button" type="button">Continue without signing in</button>
     </dialog>
 </body>
 </html>

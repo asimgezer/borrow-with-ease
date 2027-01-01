@@ -168,3 +168,23 @@ h1, h2, h3 { margin: 0; }
     .item-action-group { justify-content: flex-start; }
     .ledger-footer { padding: 10px 14px; }
 }
+/* V3 account and inventory views */
+.account-button { margin-left: auto; border: 1px solid #e8dfc7; color: var(--paper); background: transparent; padding: 8px 12px; font: bold 12px var(--mono); }
+.account-dialog { width: min(460px, calc(100% - 32px)); padding: clamp(24px, 5vw, 40px); }
+.account-dialog h2 { font-size: 48px; margin-top: 12px; letter-spacing: -2px; }
+.account-methods { display: flex; gap: 8px; margin-bottom: 24px; }
+.account-methods button { flex: 1; padding: 12px; font-size: 13px; }
+.account-methods button.active { background: var(--ink); color: var(--paper); }
+.guest-button { width: 100%; padding: 13px; margin-top: 18px; font-size: 12px; }
+.delete-action { color: var(--rust-dark); border-color: var(--rust-dark); }
+.delete-action:hover { background: var(--rust-dark); color: white; }
+.page-footer #footer-save { color: inherit; margin: 0; }
+@media (max-width: 800px) {
+    .desk[data-mobile-view="borrowed"] .loan-card,
+    .desk[data-mobile-view="borrowed"] .reset-button,
+    .desk .filters { display: none; }
+    .desk[data-mobile-view="available"] .ledger { grid-row: 1; }
+    .desk .search-box { max-width: none; }
+}
+.account-dialog .account-switch { margin: 20px 0 0; text-align: center; font-size: 14px; }
+.account-link { border: 0; background: transparent; padding: 5px 2px; color: var(--rust-dark); text-decoration: underline; font-weight: bold; }
