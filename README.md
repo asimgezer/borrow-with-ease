@@ -1,36 +1,85 @@
-# Borrow With Ease
+# Borrow With Ease V3
 
-Borrow With Ease is a retro checklist-style website for tracking game night items and who is borrowing them. It is built with HTML, CSS and JavaScript.
+Borrow With Ease is a simple inventory and lending tracker for game nights, school supplies, tools, or anything else you share. Keep track of what you own, what is available, who has borrowed it, and when it is returned.
 
-https://asimgezer.github.io/borrow-with-ease/
+**[Open Borrow With Ease](https://asimgezer.github.io/borrow-with-ease/)**
 
-## How to use it
+## What's new in V3
 
-1. Visit the live site above or download the project and open `index.html` in your browser. No installation or server is required.
-2. Enter an item name and click **Add available item** to add it to your inventory. Multiple items can have the same name, and individual copies are tracked separately.
-3. Enter the borrower's name, choose an available item and click **Register loan**. The item will show **Not available** and the borrower's name.
-4. Click **Mark returned** when the borrower gives the item back. It becomes **Available** again.
-5. Click **Rename** on any item to change its name while keeping its current borrower and status. Click **Delete** to remove an individual item, including an active loan if you confirm. On mobile, use **Available items** and **Loaned out** to switch between the two inventories.
-6. Use the filters and search to find items or borrowers.
-7. To clear available inventory, click **Reset available items** and confirm the reset. Active loans stay on the list.
+- An account screen for creating an account or logging in with an email address or phone number and a password.
+- A guest option for using the tracker without an account.
+- A sign-in reminder when leaving the website.
+- Individual Delete buttons for available and loaned-out items.
+- Two mobile tabs, **Available items** and **Loaned out**.
+- Duplicate items are tracked independently with hidden IDs.
 
-Your inventory and filter preferences are saved in your browser's localStorage, so they persist between visits and website updates on the same browser and site address. Records from the original version are automatically upgraded. Cached older pages can still open and update the inventory, using numbered names for duplicate copies when necessary. The original script is retained for those pages; V3 uses `script-v3.js`.
+## How to use Borrow With Ease
 
-## V3 accounts
+### 1. Get started
 
-Guest mode continues to work without a server. V3 includes password-based registration and login with an email address or phone number, account-specific inventory synchronization, and automatic import of existing guest items when signing in. The sign-in screen also offers guest access. Browsers only permit a generic confirmation when closing a tab, so V3 additionally offers the sign-in screen when a desktop pointer moves toward the browser toolbar.
+Open the website and select **Continue without signing in** to start in guest mode. Your list is saved automatically in the browser you are using.
 
-### Enable cloud accounts
+The account screen also includes **Create account** and **Log in** options. Cloud accounts require a connected Supabase project and are currently unavailable on the default deployment.
 
-1. Create a Supabase project and run the contents of `supabase-schema.sql` in its SQL editor.
-2. In Authentication, enable email sign-in and new user signups. Set the minimum password length to at least 8 characters. For the requested password-only registration flow, disable Confirm Email.
-3. Enable phone authentication and disable Confirm Phone. With confirmations disabled, the supplied email addresses and phone numbers are unverified identifiers. Do not rely on them as proof of ownership or use them for account recovery without independently verifying ownership.
+### 2. Add items
+
+1. Enter an item name, such as Controller or Board game, in **Add an item**.
+2. Select **Add available item**.
+3. Repeat for every item you want to track. You can add multiple items with the same name.
+
+### 3. Lend an item
+
+1. Select **Lend item** beside an available item, or choose it from the available item list in the **Lend an item** form.
+2. Enter the borrower's name.
+3. Select **Register loan**. The item is now marked as loaned out, along with the borrower's name.
+
+### 4. Return, rename or delete items
+
+- **Mark returned** makes a loaned-out item available again.
+- **Rename** lets you change an item's name while retaining its current status.
+- **Delete** removes one item after you confirm. Deleting a loaned-out item also removes its active loan record.
+- **Reset available items** clears all available items after confirmation. Items currently loaned out stay in the list.
+
+### 5. Find items and use the mobile version
+
+Use the search box to find an item by its name or borrower. Desktop users can filter the list by All, Borrowed or Available.
+
+On a mobile device:
+
+- **Available items** shows the items ready to lend, along with the forms for adding and lending items.
+- **Loaned out** shows the items people are currently borrowing. Select **Mark returned** when an item comes back.
+
+## Accounts and saving
+
+Guest inventory is saved in your browser's localStorage and persists between visits on the same website and browser. Items from earlier versions are automatically upgraded.
+
+Once cloud accounts are configured:
+
+1. Choose **Email** or **Phone number** on the account screen.
+2. Enter your email address or phone number (including its country code), choose a password with at least eight characters, and select **Create account**.
+3. In another browser, select **Already have an account? Log in** and enter the same email address or phone number and password.
+4. Existing guest items are imported into your account when you sign in, and your inventory synchronizes across browsers.
+
+When you leave the site with a guest inventory, the browser may display a standard leave-page confirmation. On desktop, moving toward the browser toolbar can also open a reminder to sign in.
+
+## Run locally
+
+Download the repository and open `index.html`. The app uses HTML, CSS and JavaScript. No server or installation is required for guest mode.
+
+## Configure cloud accounts
+
+Cloud synchronization uses Supabase. To enable it:
+
+1. Create a Supabase project and run `supabase-schema.sql` in its SQL editor.
+2. Enable email and phone sign-in and new user signups in Authentication. Set the minimum password length to at least eight characters.
+3. The password-only registration flow requires Confirm Email and Confirm Phone to be disabled. These identifiers are then unverified, so ownership must be verified independently before using them for account recovery.
 4. Set `url` and `publishableKey` in `account-config.js` to the project URL and public publishable key. Never put a secret or service-role key in the website.
-5. Serve or deploy the static files. On two different browsers, create an account on the first browser, then log in on the second using the same email address or phone number and password and confirm that adding, lending, returning, renaming, and deleting an item appears in the other browser.
+5. Deploy the site and verify creating an account, logging in from another browser, and syncing inventory changes.
 
-The database policy restricts each account to its own items. Email and phone sign-ins create separate accounts unless the same identity is linked through Supabase. Use the same identifier and password on both browsers for the same inventory.
+Database row-level security restricts each account to its own data. Use the same identifier and password across browsers.
 
 Provider documentation:
+
 - [Password-based authentication](https://supabase.com/docs/guides/auth/passwords)
 - [Phone sign-in](https://supabase.com/docs/guides/auth/phone-login)
 - [Row-level security](https://supabase.com/docs/guides/database/postgres/row-level-security)
